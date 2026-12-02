@@ -53,6 +53,11 @@
             bindings = <&kp EQUAL>;
             key-positions = <24 25>;
         };
+
+        Escape {
+            bindings = <&kp ESCAPE>;
+            key-positions = <0 1>;
+        };
     };
 
     macros {
@@ -73,6 +78,18 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        hold_tap: hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOLD_TAP";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            require-prior-idle-ms = <125>;
+            flavor = "tap-preferred";
+        };
     };
 
     keymap {
@@ -80,10 +97,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E      &kp R      &kp T                                                     &kp Y          &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D      &kp F      &kp G        &kp RG(RS(NUMBER_4))      &kp LEFT_BRACKET   &kp H          &kp J  &kp K      &kp L    &kp ENTER
-&mt LEFT_SHIFT Z  &kp X         &kp C      &kp V      &kp B        &lt 4 EXCLAMATION         &kp RIGHT_BRACKET  &kp N          &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT MINUS
-&kp LEFT_ALT      &kp LEFT_WIN  &kp LCTRL  &lt 1 TAB  &lt 5 SPACE  &lt 2 QUESTION            &kp BACKSPACE      &lt 3 AT_SIGN                             &lt 6 DELETE
+&kp Q           &kp W         &kp E         &kp R      &kp T                                                     &hold_tap NUMBER_1 Y  &hold_tap NUMBER_2 U  &hold_tap NUMBER_3 I  &hold_tap NUMBER_4 O  &hold_tap N5 P
+&kp A           &kp S         &kp D         &kp F      &kp G        &kp RG(RS(NUMBER_4))      &kp LEFT_BRACKET   &hold_tap NUMBER_6 H  &hold_tap N7 J        &hold_tap N8 K        &hold_tap N9 L        &hold_tap N0 MINUS
+&kp Z           &kp X         &kp C         &kp V      &kp B        &lt 4 EXCLAMATION         &kp RIGHT_BRACKET  &kp N                 &kp M                 &kp COMMA             &kp DOT               &kp EXCL
+&kp LEFT_SHIFT  &kp LEFT_WIN  &kp LEFT_ALT  &lt 1 TAB  &lt 2 ENTER  &lt 5 SPACE               &kp BACKSPACE      &kp ENTER                                                                               &lt 6 QUESTION
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -141,9 +158,9 @@
         layer_6 {
             bindings = <
 &trans  &trans        &trans        &trans        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
-&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
+&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &bt BT_CLR
+&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR_ALL
+&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &trans
             >;
         };
     };
